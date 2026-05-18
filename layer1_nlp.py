@@ -111,6 +111,9 @@ def train_model(csv_path: str) -> tuple:
     os.makedirs("models", exist_ok=True)
     joblib.dump(pipeline, "models/nb_model.joblib")
 
+    # Gera visualização das features mais discriminativas por classe
+    _plot_top_features(pipeline)
+
     return pipeline, metrics
 
 
@@ -139,6 +142,46 @@ def predict_sentiment(text: str, model_path: str = "models/nb_model.joblib") -> 
         "prob_negative": float(prob_map.get("negative", 0.0)),
         "prob_neutral": float(prob_map.get("neutral", 0.0)),
     }
+
+
+def _plot_top_features(pipeline, n: int = 10):
+    """Gera e salva gráfico com as top N palavras mais discriminativas por classe.
+
+    Usa os log-probabilidades do MultinomialNB para rankear as features
+    mais relevantes para cada sentimento (positivo, negativo, neutro).
+
+    Args:
+        pipeline: Pipeline treinado com TfidfVectorizer + MultinomialNB.
+        n:        Número de features top a exibir por classe.
+    """
+    vectorizer = pipeline.named_steps["tfidf"]
+    nb_model   = pipeline.named_steps["nb"]
+
+    feature_names = np.array(vectorizer.get_feature_names_out())
+    classes       = nb_model.classes_
+
+    cores = {"positive": "#2ecc71", "neutral": "#95a5a6", "negative": "#e74c3c"}
+
+    fig, axes = plt.subplots(1, len(classes), figsize=(14, 5), sharey=False)
+    fig.suptitle("Top Features por Sentimento — Naive Bayes (Camada I)", fontsize=13, fontweight="bold")
+
+    for ax, classe in zip(axes, classes):
+        log_probs = nb_model.feature_log_prob_[list(classes).index(classe)]
+        top_indices = np.argsort(log_probs)[-n:]
+        top_words  = feature_names[top_indices]
+        top_scores = log_probs[top_indices]
+
+        cor = cores.get(classe, "#3498db")
+        bars = ax.barh(top_words, top_scores, color=cor, alpha=0.85)
+        ax.set_title(f"Sentimento: {classe.capitalize()}", fontweight="bold")
+        ax.set_xlabel("Log-Probabilidade")
+        ax.bar_label(bars, fmt="%.2f", padding=3, fontsize=8)
+        ax.grid(True, axis="x", alpha=0.3)
+
+    plt.tight_layout()
+    os.makedirs("outputs", exist_ok=True)
+    plt.savefig("outputs/top_features.png", dpi=150)
+    plt.close()
 
 
 def _plot_confusion_matrix(y_test, y_pred, classes):
@@ -188,6 +231,7 @@ if __name__ == "__main__":
     # Gera e salva a matriz de confusão
     _plot_confusion_matrix(metrics["y_test"], metrics["y_pred"], metrics["classes"])
     print("Matriz de confusão salva em outputs/confusion_matrix.png")
+    print("Top features por sentimento salvo em outputs/top_features.png")
 
     # Testa com frases de exemplo
     exemplos = [

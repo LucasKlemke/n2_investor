@@ -33,9 +33,6 @@ PERFIL_PT = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Funções do pipeline
-# ---------------------------------------------------------------------------
 
 def analyze_news(news_list: list, asset_name: str) -> dict:
     """Analisa um conjunto de notícias sobre um ativo e agrega os sentimentos.
@@ -108,9 +105,6 @@ def run_pipeline(investor_profile: str, news_by_asset: dict) -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
-# Geração do relatório visual
-# ---------------------------------------------------------------------------
 
 def _generate_report(resultado: dict, output_path: str = "outputs/final_report.png"):
     """Gera relatório visual com 4 subplots e salva em PNG.
@@ -181,9 +175,6 @@ def _generate_report(resultado: dict, output_path: str = "outputs/final_report.p
     plt.close()
 
 
-# ---------------------------------------------------------------------------
-# Bloco principal
-# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     # Garante que o modelo NB está treinado
@@ -308,13 +299,13 @@ if __name__ == "__main__":
             print(
                 f"  {analise['asset']}: {sent_pt[analise['dominant_sentiment']]:<8} "
                 f"(prob={analise['avg_prob_positive']:.2f}) "
-                f"→ score Fuzzy: {analise['fuzzy_score']:.1f}"
+                f"-> score Fuzzy: {analise['fuzzy_score']:.1f}"
             )
 
         # Exibe alocação da carteira otimizada
         print("\nCarteira otimizada (GA):")
         for ativo, peso in resultado["portfolio"]["asset_allocation"].items():
-            barra = "█" * int(peso * 40)
+            barra = "#" * int(peso * 40)
             print(f"  {ativo}:  {peso*100:5.1f}%  {barra}")
         print(f"  Retorno esperado: {resultado['portfolio']['expected_return']:.2f}")
 

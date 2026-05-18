@@ -12,9 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-# ---------------------------------------------------------------------------
 # Parâmetros do Algoritmo Genético
-# ---------------------------------------------------------------------------
 N_ASSETS        = 8
 POPULATION_SIZE = 100
 N_GENERATIONS   = 80
@@ -32,9 +30,7 @@ RISK_PENALTY = {
 }
 
 
-# ---------------------------------------------------------------------------
 # Funções auxiliares
-# ---------------------------------------------------------------------------
 
 def _normalize(chromosome: np.ndarray) -> np.ndarray:
     """Normaliza o cromossomo para que a soma dos genes seja 1.0.
@@ -52,10 +48,7 @@ def _random_chromosome() -> np.ndarray:
     chrom = np.random.uniform(0, 1, N_ASSETS)
     return _normalize(np.abs(chrom))
 
-
-# ---------------------------------------------------------------------------
 # Função de fitness
-# ---------------------------------------------------------------------------
 
 def fitness(chromosome: np.ndarray, fuzzy_scores: np.ndarray, risk_penalty_factor: float) -> float:
     """Calcula o fitness de um cromossomo (alocação de carteira).
@@ -80,10 +73,7 @@ def fitness(chromosome: np.ndarray, fuzzy_scores: np.ndarray, risk_penalty_facto
     penalidade = risk_penalty_factor * np.sum(chromosome ** 2)
     return float(retorno - penalidade)
 
-
-# ---------------------------------------------------------------------------
 # Operadores genéticos
-# ---------------------------------------------------------------------------
 
 def _tournament_selection(population: np.ndarray, fitnesses: np.ndarray) -> np.ndarray:
     """Seleciona um indivíduo por torneio (tamanho TOURNAMENT_SIZE).
@@ -127,10 +117,7 @@ def _mutate(chromosome: np.ndarray) -> np.ndarray:
             mutado[i] += np.random.normal(0, 0.05)
     return _normalize(np.abs(mutado))
 
-
-# ---------------------------------------------------------------------------
 # Função principal do GA
-# ---------------------------------------------------------------------------
 
 def optimize_portfolio(fuzzy_scores: list, risk_profile: str) -> dict:
     """Otimiza a alocação de carteira com Algoritmo Genético.
@@ -201,9 +188,7 @@ def optimize_portfolio(fuzzy_scores: list, risk_profile: str) -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
 # Bloco de execução autônomo
-# ---------------------------------------------------------------------------
 
 def _plot_convergence(history_agg: dict):
     """Gera gráfico de convergência do fitness por geração."""
@@ -244,7 +229,7 @@ if __name__ == "__main__":
         print(f"  Retorno esperado: {resultado['expected_return']:.4f}")
         print("  Alocação:")
         for ativo, peso in resultado["asset_allocation"].items():
-            barra = "█" * int(peso * 30)
+            barra = "#" * int(peso * 30)
             print(f"    {ativo}: {peso*100:5.1f}%  {barra}")
 
     _plot_convergence(historico_convergencia)

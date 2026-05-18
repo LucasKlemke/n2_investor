@@ -51,6 +51,7 @@ n2_investor/
 │   └── nb_model.joblib                  # Modelo NB treinado (gerado automaticamente)
 ├── outputs/
 │   ├── confusion_matrix.png             # Matriz de confusão do NB
+│   ├── top_features.png                 # Top 10 palavras por sentimento (NB)
 │   ├── fuzzy_surface.png                # Superfície 3D do sistema Fuzzy
 │   ├── ga_convergence.png               # Convergência do GA
 │   └── final_report.png                 # Relatório visual completo
@@ -97,6 +98,7 @@ python layer3_ga.py    # Executa o GA e gera gráfico de convergência
 - **Modelo:** Pipeline `TfidfVectorizer(ngram_range=(1,2))` + `MultinomialNB(alpha=0.5)`
 - **Dataset:** 300 frases sintéticas financeiras (100 por classe)
 - **Saída:** `{"label": "positive", "prob_positive": 0.82, ...}`
+- **Visualização:** matriz de confusão + top 10 palavras mais discriminativas por classe (`outputs/top_features.png`)
 
 ### Camada II — Sistema Fuzzy Mamdani (`layer2_fuzzy.py`)
 

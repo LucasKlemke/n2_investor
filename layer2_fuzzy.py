@@ -14,9 +14,6 @@ import skfuzzy as fuzz
 from skfuzzy import control as ctrl
 
 
-# ---------------------------------------------------------------------------
-# Definição das variáveis e funções de pertinência
-# ---------------------------------------------------------------------------
 
 def _build_fuzzy_system():
     """Constrói e retorna o sistema de controle Fuzzy (Mamdani).
@@ -56,9 +53,6 @@ def _build_fuzzy_system():
     # Método de defuzzificação: centroide (Mamdani)
     recommendation.defuzzify_method = "centroid"
 
-    # ---------------------------------------------------------------------------
-    # 9 Regras Mamdani
-    # ---------------------------------------------------------------------------
     rules = [
         ctrl.Rule(sentiment["positive"] & risk["aggressive"],   recommendation["very_high"]),  # R1
         ctrl.Rule(sentiment["positive"] & risk["moderate"],     recommendation["high"]),        # R2
@@ -100,9 +94,6 @@ def compute_recommendation(prob_positive: float, risk_profile: float) -> float:
     return float(_fuzzy_sim.output["recommendation_score"])
 
 
-# ---------------------------------------------------------------------------
-# Bloco de execução autônomo
-# ---------------------------------------------------------------------------
 
 def _plot_fuzzy_surface():
     """Gera a superfície 3D do sistema Fuzzy e salva em outputs/fuzzy_surface.png."""
