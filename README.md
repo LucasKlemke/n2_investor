@@ -1,5 +1,7 @@
 # N2 — Sistema Inteligente de Perfil de Investidor
 
+Alunos: Lucas Affonso Klemke, Kalebe Fukuda, Isaac e João Duarte
+
 Sistema acadêmico em Python que combina três camadas de inteligência artificial para recomendar
 e otimizar carteiras de investimento com base no perfil do investidor e em notícias financeiras.
 
